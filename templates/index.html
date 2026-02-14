@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sentiment Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+
+</head>
+
+<body>
+  <div class="bg"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <div class="title">Sentiment Studio</div>
+        <div class="subtitle">VADER-backed • UI-first</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="chip" id="toggleTheme" aria-label="Toggle theme">
+        <span class="chipDot"></span> Theme
+      </button>
+      <button class="chip" id="aboutBtn">About</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="cardHeader">
+        <h1>Type a sentence</h1>
+        <p>We’ll classify it as <b>Positive</b>, <b>Negative</b>, or <b>Neutral</b>.</p>
+      </div>
+
+      <div class="inputArea">
+        <textarea id="textInput" placeholder="Example: I love how smooth this app feels!" maxlength="280"></textarea>
+
+        <div class="metaRow">
+          <div class="metaLeft">
+            <span class="kbd">Enter</span> Analyze
+            <span class="dot">•</span>
+            <span class="kbd">Shift</span> + <span class="kbd">Enter</span> New line
+          </div>
+          <div class="counter"><span id="count">0</span>/280</div>
+        </div>
+
+        <div class="btnRow">
+          <button id="analyzeBtn" class="btn primary">
+            <span class="btnIcon">⚡</span> Analyze
+          </button>
+          <button id="clearBtn" class="btn ghost">Clear</button>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+    <div class="resultArea" aria-live="polite">
+
+  <div class="resultTop">
+    <div class="badgeWrap">
+      <div id="badge" class="badge neutral">Neutral</div>
+      <div class="confidence">Confidence: <span id="conf">—</span></div>
+    </div>
+    <div class="status" id="status">Waiting for input…</div>
+  </div>
+
+  <div class="meter">
+    <div class="meterTrack">
+      <div class="meterZero"></div>
+      <div class="meterNeedle" id="needle"></div>
+    </div>
+    <div class="meterLabels">
+      <span>Negative</span>
+      <span>Neutral</span>
+      <span>Positive</span>
+    </div>
+  </div>
+
+  <div class="bars">
+    <div class="barRow">
+      <div class="barLabel">Positive</div>
+      <div class="bar"><div class="fill" id="posFill" style="width:0%"></div></div>
+      <div class="barValue" id="posVal">0%</div>
+    </div>
+
+    <div class="barRow">
+      <div class="barLabel">Neutral</div>
+      <div class="bar"><div class="fill" id="neuFill" style="width:0%"></div></div>
+      <div class="barValue" id="neuVal">0%</div>
+    </div>
+
+    <div class="barRow">
+      <div class="barLabel">Negative</div>
+      <div class="bar"><div class="fill" id="negFill" style="width:0%"></div></div>
+      <div class="barValue" id="negVal">0%</div>
+    </div>
+  </div>
+
+  <div class="history">
+    <div class="historyHead">
+      <h2>Recent</h2>
+      <button class="chip small" id="clearHistory">Clear history</button>
+    </div>
+    <div id="historyList" class="historyList"></div>
+  </div>
+
+</div>
+ 
+    </section>
+
+    <footer class="footer">
+      <span>Tip: Short & clear sentences look best in demos.</span>
+      <span class="dot">•</span>
+      <span>Made for competitions ✨</span>
+    </footer>
+  </main>
+
+  <dialog id="aboutModal" class="modal">
+    <div class="modalCard">
+      <div class="modalHead">
+        <h3>About</h3>
+        <button class="chip small" id="closeAbout">Close</button>
+      </div>
+      <p>This UI uses Flask + VADER Sentiment Analyzer with clean visual feedback.</p>
+      <p class="muted">Press Enter to analyze. Shift+Enter for new line.</p>
+    </div>
+  </dialog>
+  <!-- Toast -->
+<div id="toast" class="toast" role="status" aria-live="polite">
+  <div class="toastEmoji" id="toastEmoji">✨</div>
+  <div class="toastText">
+    <div class="toastTitle" id="toastTitle">Done</div>
+    <div class="toastMsg" id="toastMsg">Result updated</div>
+  </div>
+</div>
+
+<!-- Confetti -->
+<canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+
+  <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>
